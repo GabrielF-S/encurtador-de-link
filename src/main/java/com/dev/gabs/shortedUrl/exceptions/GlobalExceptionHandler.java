@@ -1,0 +1,15 @@
+package com.dev.gabs.shortedUrl.exceptions;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(UrlNotFoundException.class)
+    public ResponseEntity<?> handler(UrlNotFoundException ex){
+        return ResponseEntity.notFound().build();
+    }
+
+}
